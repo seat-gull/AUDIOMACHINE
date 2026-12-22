@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Audio Visualizer</title>
+    <title>Audio Visualizer :D</title>
 </head>
 <body>
     <input type="file" id="file" accept="audio/*">
@@ -21,6 +21,37 @@
 
             audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
         };
+
+        // variables
+
+        let audioCtx; // lets us interact with the browser's audio
+        let analyzer; // the audio analyzer!
+        let data; // frequency data
+
+        // turns audio into frequency slices
+
+                audio.onplay = () => { // upon playing the song
+                    if (!audioCtx) { // make sure everything is only initialized once
+                        audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
+
+                    const source = audioCtx.createMediaElementSource(audio); // audio source
+                    analyzer = audioCtx.createAnalyser();
+
+                    source.connect(analyzer); // connect analyzer to the audio 
+                    analyzer.connect(audioCtx.destination); // send to your speakers
+
+                    analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
+
+                    data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
+
+                    console.log(data);
+                }
+
+            audioCtx.resume();
+        };
+        
+        ctx.fillRect(0,0,50,100);
+        
     </script>
 </body>
 </html>
