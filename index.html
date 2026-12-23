@@ -1,26 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="main.css">
     <meta charset="UTF-8">
     <title>Audio Visualizer :D</title>
 </head>
 <body>
+
+    
+    <div class= "ocean">
+        <img src="fish2.png" alt="shell" id="fish">
+        <h1>OCEAN audio visualizer</h1>
+        <img src="fish3.png" alt="fish" id="fish">
+        <img src="fish1.png" alt="starfish"id="fish">
+    </div>
+    
+    <body style="background-color: #FFFDD0;">
+    <br><audio id="audio" controls></audio></br>
     <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <canvas id="canvas" width="1140" height="300"></canvas> 
+    
+        
+        
 
     <script>//javascript
         const file = document.getElementById("file"); // file uploader
         const audio = document.getElementById("audio"); // you play audio through this
         const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
         const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
-
     // lets script access the song
+
         file.onchange = () => { // makes the function run whenever you upload a file
             if (!file.files.length) return; // only run if a file was selected
 
             audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
         };
+
 
         // variables
 
@@ -29,7 +44,6 @@
         let data; // frequency data
 
         // turns audio into frequency slices
-
                 audio.onplay = () => { // upon playing the song
                     if (!audioCtx) { // make sure everything is only initialized once
                         audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
@@ -40,7 +54,7 @@
                     source.connect(analyzer); // connect analyzer to the audio 
                     analyzer.connect(audioCtx.destination); // send to your speakers
 
-                    analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
+                    analyzer.fftSize = 1024; // scary fast fourier transform, the math that lets this happen
 
                     data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
@@ -53,23 +67,53 @@
         function draw(){ // adds the bars
             analyzer.getByteFrequencyData(data);
 
-            ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
+            ctx.clearRect(0,0, canvas.width, canvas.height); // clear any other rectangles
 
-            const barWidth = canvas.width / data.length; // define a bar width
+            const barWidth = (canvas.width / data.length)*35; // define a bar width
+
+            ctx.fillStyle = "#9afcff";
 
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-            const height = data[i];
-
+            const height = (data[i] / 235) * canvas.height;
                 ctx.fillRect(
                     i * barWidth,
                     canvas.height - height,
-                    barWidth - 1,
+                    barWidth,
                     height
-                ); // create one bar!
+                ); // create one bar!    
             }
+            draw2();
+            draw3();
             requestAnimationFrame(draw);
         }
 
+        function draw2(){ // adds the bars
+            analyzer.getByteFrequencyData(data);
+
+            const barWidth = (canvas.width / data.length)*35; // define a bar width
+
+            ctx.fillStyle = "#27AEB9";
+
+            for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
+            const height = (data[i] / 265) * canvas.height;
+                ctx.fillRect(i * barWidth,canvas.height - height,barWidth,height); // create one bar!
+                
+            }
+        }
+
+        function draw3(){ // adds the bars
+            analyzer.getByteFrequencyData(data);
+
+            const barWidth = (canvas.width / data.length)*35; // define a bar width
+
+            ctx.fillStyle = "#1B7E82";
+
+            for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
+            const height = (data[i] / 655) * canvas.height;
+                ctx.fillRect(i * barWidth,canvas.height - height,barWidth,height); // create one bar!
+                
+            }
+        }
     </script>
 </body>
 </html>

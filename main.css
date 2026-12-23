@@ -1,0 +1,37 @@
+#audio{
+    background-position-x: center;
+    width: 100%;
+    border-radius: 60px;
+}
+
+#canvas{
+    background-color:rgb(136, 216, 219);
+    border-radius:50px;
+    border:5px solid rgb(227, 180, 108);
+}
+
+#file{
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 50px;
+    color:darkcyan;
+    padding-bottom: 20px;
+    padding-top: 20px;
+}
+h1{
+    font-family:fantasy;
+    color:darkgoldenrod;
+    justify-self: center;
+    font-size: 67px;
+}
+
+#fish{
+    width: 100px;
+    height: 100px;
+    align-content: space-around;
+}
+
+.ocean{
+    display:flex;
+    justify-content:center;
+
+}
