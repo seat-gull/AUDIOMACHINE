@@ -7,6 +7,7 @@
 #canvas{
     background-color:rgb(136, 216, 219);
     border-radius:50px;
+    justify-content:center;
     border:5px solid rgb(227, 180, 108);
 }
 
